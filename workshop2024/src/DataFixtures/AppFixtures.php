@@ -27,7 +27,7 @@ class AppFixtures extends Fixture
         $client1->setComplement('Apt 4B');
         $client1->setTown('Paris');
         $client1->setPostalCode('75001');
-        $client1->setEmail('john.doe@example.com');
+        $client1->setEmail('client1@example.test');
         $client1->setPhone('0123456789');
         $client1->setCreatedAt(new \DateTime());
         $client1->setUpdatedAt(new \DateTime());
@@ -40,7 +40,7 @@ class AppFixtures extends Fixture
         $client2->setComplement('Suite 1A');
         $client2->setTown('Lyon');
         $client2->setPostalCode('69001');
-        $client2->setEmail('jane.doe@example.com');
+        $client2->setEmail('client2@example.test');
         $client2->setPhone('0987654321');
         $client2->setCreatedAt(new \DateTime());
         $client2->setUpdatedAt(new \DateTime());
@@ -49,18 +49,18 @@ class AppFixtures extends Fixture
         // Create a sample admin user
         $admin = new User();
         $admin->setUsername('admin');
-        $admin->setPassword($this->passwordHasher->hashPassword($admin, 'adminpassword'));
+        $admin->setPassword($this->passwordHasher->hashPassword($admin, ($_ENV['DEMO_ADMIN_PASSWORD'] ?? '') ?: bin2hex(random_bytes(24))));
         $admin->setRoles(['ROLE_ADMIN']);
-        $admin->setEmail('admin@example.com');
+        $admin->setEmail('admin@example.test');
         $admin->setClient($client1);
         $manager->persist($admin);
 
         // Create a sample regular user
         $user = new User();
         $user->setUsername('user');
-        $user->setPassword($this->passwordHasher->hashPassword($user, 'userpassword'));
+        $user->setPassword($this->passwordHasher->hashPassword($user, ($_ENV['DEMO_USER_PASSWORD'] ?? '') ?: bin2hex(random_bytes(24))));
         $user->setRoles(['ROLE_USER']);
-        $user->setEmail('user@example.com');
+        $user->setEmail('user@example.test');
         $user->setClient($client2);
         $manager->persist($user);
 

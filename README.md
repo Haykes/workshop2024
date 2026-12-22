@@ -1,67 +1,25 @@
-# Workshop
+# Galerie de peintures
 
-Cette application est r un site web permettant de
-présenter et vendre ses œuvres d'art. Le site inclura une galerie en ligne où les visiteurs
-pourront découvrir les peintures et éventuellement les acheter. Dans ce cadre, nous devons
-également développer un panel administrateur qui permettra à l'artiste de gérer ses
-peintures et de générer des certificats d'authenticité pour chaque vente
+Dans cet atelier, une application Symfony regroupe les œuvres d’une galerie, ses clients et ses ventes.
 
-## Fonctionnalités
+## Ce que j’ai appris
 
-- Offrir une interface utilisateur intuitive pour la gestion de l'inventaire de
-peintures.
-- Automatiser la génération de certificats d'authenticité pour chaque peinture
-vendue.
-- Assurer une gestion efficace et sécurisée des données.
+J’ai appris à configurer les écrans de gestion avec EasyAdmin et à confier la conversion du HTML en PDF à un service dédié.
 
-## Prérequis
+## Deux points d’entrée
 
-- Docker
-- Docker Compose
-- PHP 8.0 +
-- Composer
+- Le [contrôleur des peintures](workshop2024/src/Controller/Admin/PeintureCrudController.php) définit les champs de l’administration.
+- [PdfService](workshop2024/src/Service/PdfService.php) transforme le HTML avec Dompdf et peut enregistrer le document ou renvoyer son contenu.
 
-## Installation
+## Essai local
 
-1. Clonez le dépôt :
+Depuis `workshop2024/`, copier `.env.example` dans `.env`. Générer séparément `APP_SECRET`, `MYSQL_PASSWORD` et `MYSQL_ROOT_PASSWORD` avec des valeurs hexadécimales aléatoires. Les deux variables `DEMO_*` ne servent qu’aux comptes de démonstration. Si elles sont vides, leurs mots de passe sont aléatoires.
 
-    ```bash
-    git clone https://github.com/Haykes/workshop2024
-    cd workshop2024
-    ```
+```sh
+docker compose up -d mysql
+composer install
+php bin/console doctrine:schema:create
+symfony server:start
+```
 
-## Lancer l'application
-
-1. Assurez-vous que Docker et Docker Compose sont installés sur votre machine.
-
-2. Lancez les services Docker :
-
-    ```bash
-    docker-compose up -d
-    ```
-
-   Cette commande va construire les conteneurs Docker pour la base de donnée.
-
-    ```bash
-    composer install
-    ```
-
-    ```bash
-    php bin/console doctrine:schema:update --force
-    ```
-
-    ```bash
-    php bin/console doctrine:fixtures:load
-    ```
-
-    ```bash
-    php -S localhost:8000 -t public
-    ```
-
-## Utilisation
-
-1. Ouvrez votre navigateur et accédez à l'URL suivante pour le frontend :
-
-    ```
-    http://localhost:8000
-    ```
+Le dépôt ne fournit pas de migration. Attendre que MySQL soit prêt et créer le schéma uniquement sur une base locale vide dédiée à cet exercice.
