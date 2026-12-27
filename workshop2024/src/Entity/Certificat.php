@@ -14,7 +14,7 @@ class Certificat
     #[ORM\Column(type: "integer")]
     private ?int $id = null;
 
-    #[ORM\ManyToOne(targetEntity: Peinture::class)]
+    #[ORM\ManyToOne(targetEntity: Peinture::class, inversedBy: 'certificats')]
     #[ORM\JoinColumn(nullable: false)]
     private ?Peinture $peinture = null;
 
