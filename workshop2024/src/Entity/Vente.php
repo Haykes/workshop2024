@@ -31,13 +31,13 @@ class Vente
     private ?\DateTimeInterface $realisedAt = null;
 
     #[ORM\Column(type: "decimal", precision: 10, scale: 2)]
-    private ?float $amount = null;
+    private ?string $amount = null;
 
     #[ORM\PrePersist]
     public function prePersist()
     {
         if ($this->peinture) {
-            $this->amount = $this->peinture->getPrize();
+            $this->setAmount($this->peinture->getPrize());
         }
     }
 
@@ -45,7 +45,7 @@ class Vente
     public function preUpdate()
     {
         if ($this->peinture) {
-            $this->amount = $this->peinture->getPrize();
+            $this->setAmount($this->peinture->getPrize());
         }
     }
 
@@ -96,11 +96,11 @@ class Vente
 
     public function getAmount(): ?float
     {
-        return $this->amount;
+        return $this->amount === null ? null : (float) $this->amount;
     }
 
     public function setAmount(?float $amount): void
     {
-        $this->amount = $amount;
+        $this->amount = $amount === null ? null : number_format($amount, 2, '.', '');
     }
 }
